@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Diskon Buku</title>
+</head>
+<body>
+
+<script>
+let hargaPer100 = 500000;
+let jumlahPembeli = parseInt(prompt("Masukkan jumlah pembeli:"));
+let dataPembeli = [];
+let totalPendapatan = 0;
+let countDiskonKecil = 0;
+let countDiskonBesar = 0;
+let totalDiskonKecil = 0;
+let totalDiskonBesar = 0;
+
+for (let i = 0; i < jumlahPembeli; i++) {
+	console.log("Pembeli ke-" + (i + 1));
+  let jumlahBarang = parseInt(
+    prompt("Masukkan jumlah barang pembeli ke-" + (i + 1))
+  );
+  let totalBayar = 0;
+  let diskon = "";
+
+  if (jumlahBarang == 100) {
+    totalBayar = hargaPer100;
+    diskon = "Tidak ada";
+  }
+  else if (jumlahBarang <= 200) {
+    totalBayar =
+      (hargaPer100 * 0.95) +
+      ((jumlahBarang - 100) * (hargaPer100 / 100) * 0.85);
+    diskon = "Diskon kecil";
+    countDiskonKecil++;
+    totalDiskonKecil += totalBayar;
+  }
+  else {
+	totalBayar =
+	(hargaPer100 * 0.93) +
+	(hargaPer100 * 0.83) +
+	((jumlahBarang - 200) * (hargaPer100 / 100) * 0.73);
+    diskon = "Diskon besar";
+    countDiskonBesar++;
+    totalDiskonBesar += totalBayar;
+  }
+  totalPendapatan += totalBayar;
+
+  dataPembeli.push({
+    Pembeli: i + 1,
+    Diskon: diskon,
+    Total: totalBayar
+  });
+}
+
+console.log("==== TABEL TRANSAKSI ====");
+console.table(dataPembeli);
+
+console.log("===== REKAPAN =====");
+console.log("Total pendapatan: Rp " + totalPendapatan);
+console.log("Jumlah pembeli diskon kecil: " + countDiskonKecil);
+console.log("Jumlah pembeli diskon besar: " + countDiskonBesar);
+console.log("Rata-rata diskon kecil: Rp " +
+  (countDiskonKecil ? totalDiskonKecil / countDiskonKecil : 0));
+console.log("Rata-rata diskon besar: Rp " +
+  (countDiskonBesar ? totalDiskonBesar / countDiskonBesar : 0));
+</script>
+</body>
+</html>
